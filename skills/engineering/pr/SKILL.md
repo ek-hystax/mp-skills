@@ -34,7 +34,7 @@ Use this template for writing the PR body:
 
 ## Sections
 
-Skip all preambles and keep prose brief. Use the user's domain language from the project glossary (see the domain doc).
+Skip all preambles and keep prose brief. Use the user's domain language from the project glossary (per the domain doc, else `GLOSSARY.md`).
 
 ### Summary
 
