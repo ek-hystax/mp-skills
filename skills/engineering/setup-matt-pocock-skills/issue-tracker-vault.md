@@ -49,7 +49,7 @@ type: ticket # or research, prototype, grilling, task
 status: ready-for-agent
 parent: "[[workspaces/<project>/<feature>/spec|Spec]]"
 blocked_by: # [] when nothing blocks it
-  - "[[workspaces/<project>/<feature>/issues/01-<slug>|01]]"
+  - "[[workspaces/<project>/<feature>/issues/01-<slug>|01 <Ticket title>]]"
 jira:
 created: 2026-11-02
 ---
@@ -57,7 +57,7 @@ created: 2026-11-02
 
 **Links**: path-qualified wikilinks from the vault root, without `.md`, with an alias: `[[workspaces/<project>/<feature>/spec|Spec]]`. Every feature has a `spec.md`, so a bare `[[spec]]` is ambiguous.
 
-**Status**: one of the five triage roles from `triage-labels.md` (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`), `claimed` or `resolved` (wayfinder tickets), or `done` (finished). A finished ticket stays in place with `status: done`. A ticket is unblocked when every note in its `blocked_by` is `done`.
+**Status**: one of the five triage roles from `triage-labels.md` (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`), `claimed` or `resolved` (wayfinder tickets), or `done` (finished). A finished ticket stays in place with `status: done`. A ticket is unblocked when every note in its `blocked_by` is `done` or `wontfix`.
 
 **Comments**: append to the bottom of the note under a `## Comments` heading (create it on the first comment), each comment starting with its date in bold: `**2026-11-02**: ...`.
 
