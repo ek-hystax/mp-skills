@@ -74,9 +74,10 @@ Read the note at the path or wikilink the user passes. Given a Jira key or a slu
 Used by `/wayfinder`. The **map** is a note with one **child** note per ticket, both in the effort's feature folder.
 
 - **Map**: `<feature>/map.md` with frontmatter `type: map`, `project`, `created`, holding the Notes / Decisions-so-far / Fog body.
-- **Child ticket**: `<feature>/issues/NN-<slug>.md`, numbered from `01`, with the question in the body. Frontmatter: `type` (`research`/`prototype`/`grilling`/`task`), `status` left empty while open, `parent: "[[workspaces/<project>/<feature>/map|Map]]"`, `blocked_by`, `created`. Children never take a triage status.
-- **Blocking**: the `blocked_by` wikilinks. A ticket is unblocked when every note it lists has `status: resolved`.
+- **Child ticket**: `<feature>/issues/NN-<slug>.md`, numbered from `01`, with the question in the body. Frontmatter: `type` (`research`/`prototype`/`grilling`/`task`), `status` left empty while open, `parent: "[[workspaces/<project>/<feature>/map|Map]]"`, `blocked_by`, `created`. Children never take a triage status other than `wontfix`.
+- **Blocking**: the `blocked_by` wikilinks. A ticket is unblocked when every note it lists has `status: resolved` or `wontfix`.
 - **Frontier**: scan `<feature>/issues/` for notes with an empty `status` that are unblocked; first by number wins.
 - **Claim**: set `status: claimed` and save before any work.
-- **Resolve**: append the answer under an `## Answer` heading, set `status: resolved`, then append a context pointer (gist + path-qualified wikilink) to the map's Decisions-so-far.
+- **Resolve**: append the answer under an `## Answer` heading, set `status: resolved`, then append a context pointer (gist + path-qualified wikilink aliased with the ticket's title) to the map's Decisions-so-far.
+- **Rule out of scope**: append the reason under `## Comments`, then set `status: wontfix`.
 - **Research findings**: saved as a note at the Research location, linked from the ticket's answer, in place of a pushed `research/<name>` branch.
