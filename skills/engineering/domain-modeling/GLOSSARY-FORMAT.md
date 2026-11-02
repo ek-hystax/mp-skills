@@ -22,6 +22,8 @@ A person or organization that places orders.
 _Avoid_: Client, buyer, account
 ```
 
+If the domain doc gives the glossary frontmatter, open the file with it, above the heading.
+
 ## Rules
 
 - **Be opinionated.** When multiple words exist for the same concept, pick the best one and list the others under `_Avoid_`.
@@ -31,7 +33,7 @@ _Avoid_: Client, buyer, account
 
 ## Single vs multi-context repos
 
-**Single context (most repos):** One `GLOSSARY.md` at the repo root.
+**Single context (most repos):** One `GLOSSARY.md`, where the domain doc puts it (the repo root by default).
 
 **Multiple contexts:** A `GLOSSARY-MAP.md` at the repo root lists the contexts, where they live, and how they relate to each other:
 
@@ -53,8 +55,9 @@ _Avoid_: Client, buyer, account
 
 The skill infers which structure applies:
 
+- If the domain doc names a single glossary outside the repo, single context at that path
 - If `GLOSSARY-MAP.md` exists, read it to find contexts
 - If only a root `GLOSSARY.md` exists, single context
-- If neither exists, create a root `GLOSSARY.md` lazily when the first term is resolved
+- If no glossary exists, create one lazily where the domain doc says (the repo root by default) when the first term is resolved
 
 When multiple contexts exist, infer which one the current topic relates to. If unclear, ask.
