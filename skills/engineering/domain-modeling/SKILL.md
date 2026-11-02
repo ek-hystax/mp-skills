@@ -9,6 +9,8 @@ Actively build and sharpen the project's domain model as you design. This is the
 
 ## File structure
 
+The domain doc says where the project glossary and ADRs live, and what frontmatter new ones carry: follow it. With no domain doc, use the repo layouts below.
+
 Most repos have a single context:
 
 ```
@@ -37,7 +39,7 @@ If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The m
 │       └── docs/adr/
 ```
 
-Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
+Create files lazily: only when you have something to write. If no glossary exists, create one when the first term is resolved. If no ADR folder exists, create it when the first ADR is needed.
 
 ## During the session
 
