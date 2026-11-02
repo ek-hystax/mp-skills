@@ -1,0 +1,13 @@
+# Triage Labels: Obsidian vault
+
+The skills speak in terms of five canonical triage roles. In this project a role is a frontmatter `status` value on the note, not a label: applying a role means setting `status:` to the value below.
+
+| Role in mattpocock/skills | `status` value    | Meaning                                  |
+| ------------------------- | ----------------- | ---------------------------------------- |
+| `needs-triage`            | `needs-triage`    | Maintainer needs to evaluate this issue  |
+| `needs-info`              | `needs-info`      | Waiting on reporter for more information |
+| `ready-for-agent`         | `ready-for-agent` | Fully specified, ready for an AFK agent  |
+| `ready-for-human`         | `ready-for-human` | Requires human implementation            |
+| `wontfix`                 | `wontfix`         | Will not be actioned                     |
+
+Outside triage, `status` also takes `claimed` and `resolved` (wayfinder tickets) and `done` (finished tickets). See the tracker doc.

@@ -1,0 +1,24 @@
+filters:
+  and:
+    - file.inFolder("workspaces/<project>")
+    - file.path.contains("/issues/")
+    - or:
+        - 'type == "ticket"'
+        - 'type == "research"'
+        - 'type == "prototype"'
+        - 'type == "grilling"'
+        - 'type == "task"'
+views:
+  - type: table
+    name: Tickets by status
+    groupBy:
+      property: note.status
+      direction: ASC
+    order:
+      - file.name
+      - note.type
+      - note.status
+      - note.parent
+      - note.blocked_by
+      - note.jira
+      - note.created

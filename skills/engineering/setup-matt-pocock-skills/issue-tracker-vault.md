@@ -1,0 +1,82 @@
+# Issue tracker: Obsidian vault
+
+Specs, tickets and every other skill artifact for this project live as notes in the Obsidian vault, in the **project folder** `workspaces/<project>/` (the folder holding this `_agents/`). Nothing is written to the repo.
+
+Jira stays the team's tracker, and the user updates it by hand. Skills never read, create or edit Jira issues: a note's `jira:` field only records a key the user gave or the current branch name carries (`feature/KF-1234_roi-tabs` carries `KF-1234`).
+
+## Artifact locations
+
+Skills cite these locations by name. Paths are relative to the project folder; create folders as needed.
+
+| Location       | Path                                                                           | `type`                                                |
+| -------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------- |
+| Feature folder | `<KEY>-<slug>/` when a Jira key is known (`KF-1499-roi-tabs/`), else `<slug>/` | (folder)                                              |
+| Spec           | `<feature>/spec.md`                                                            | `spec`                                                |
+| Tickets        | `<feature>/issues/NN-<slug>.md`, numbered from `01`                            | `ticket`, `research`, `prototype`, `grilling`, `task` |
+| Map            | `<feature>/map.md`                                                             | `map`                                                 |
+| Research       | `_research/<slug>.md`                                                          | `research-note`                                       |
+| Questionnaires | `_questionnaires/<slug>.md`                                                    | `questionnaire`                                       |
+| Handoffs       | `_handoffs/<yyyy-mm-dd>-<slug>.md`                                             | `handoff`                                             |
+| Reports        | `_reports/architecture-review-<timestamp>.html`                                | (HTML, no frontmatter)                                |
+| Out-of-scope   | `_out-of-scope/<slug>.md`                                                      | `out-of-scope`                                        |
+
+`<feature>` is the feature folder's name; a `<slug>` is short kebab-case. The glossary and ADRs are in the domain doc.
+
+**A Jira key arrives after the feature folder exists**: rename `<slug>/` to `<KEY>-<slug>/`, rewrite every wikilink containing `workspaces/<project>/<slug>/` anywhere in the workspaces root, and set `jira: <KEY>` in the spec and its tickets. A rename done inside Obsidian rewrites the links itself.
+
+## Note format
+
+Every note starts with YAML frontmatter. Notes outside a feature folder carry `type` (from the table), `project: <project>` and `created: <yyyy-mm-dd>`. Specs and tickets carry the fields below; the upstream in-body `Status:` and `Blocked by:` lines live here instead, and the body keeps "What to build" and the acceptance criteria.
+
+Spec:
+
+```yaml
+---
+type: spec
+project: <project>
+feature: <feature>
+status: ready-for-agent
+jira: KF-1499 # empty when no key is known
+created: 2026-11-02
+---
+```
+
+Ticket:
+
+```yaml
+---
+type: ticket # or research, prototype, grilling, task
+status: ready-for-agent
+parent: "[[workspaces/<project>/<feature>/spec|Spec]]"
+blocked_by: # [] when nothing blocks it
+  - "[[workspaces/<project>/<feature>/issues/01-<slug>|01]]"
+jira:
+created: 2026-11-02
+---
+```
+
+**Links**: path-qualified wikilinks from the vault root, without `.md`, with an alias: `[[workspaces/<project>/<feature>/spec|Spec]]`. Every feature has a `spec.md`, so a bare `[[spec]]` is ambiguous.
+
+**Status**: one of the five triage roles from `triage-labels.md` (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`), `claimed` or `resolved` (wayfinder tickets), or `done` (finished). A finished ticket stays in place with `status: done`. A ticket is unblocked when every note in its `blocked_by` is `done`.
+
+**Comments**: append to the bottom of the note under a `## Comments` heading (create it on the first comment), each comment starting with its date in bold: `**2026-11-02**: ...`.
+
+## When a skill says "publish to the issue tracker"
+
+Write a new note at the matching location (a spec to Spec, a ticket to Tickets at the next free `NN`) with the frontmatter above. Applying a triage label means setting `status`. Closing a ticket means appending the reason under `## Comments`, then setting `status: done` (or `wontfix`).
+
+## When a skill says "fetch the relevant ticket"
+
+Read the note at the path or wikilink the user passes. Given a Jira key or a slug, find the feature folder whose name starts with the key or ends with the slug; given a ticket number, read `<feature>/issues/NN-*.md`. Ask when more than one note matches.
+
+## Wayfinding operations
+
+Used by `/wayfinder`. The **map** is a note with one **child** note per ticket, both in the effort's feature folder.
+
+- **Map**: `<feature>/map.md` with frontmatter `type: map`, `project`, `created`, holding the Notes / Decisions-so-far / Fog body.
+- **Child ticket**: `<feature>/issues/NN-<slug>.md`, numbered from `01`, with the question in the body. Frontmatter: `type` (`research`/`prototype`/`grilling`/`task`), `status` left empty while open, `parent: "[[workspaces/<project>/<feature>/map|Map]]"`, `blocked_by`, `created`. Children never take a triage status.
+- **Blocking**: the `blocked_by` wikilinks. A ticket is unblocked when every note it lists has `status: resolved`.
+- **Frontier**: scan `<feature>/issues/` for notes with an empty `status` that are unblocked; first by number wins.
+- **Claim**: set `status: claimed` and save before any work.
+- **Resolve**: append the answer under an `## Answer` heading, set `status: resolved`, then append a context pointer (gist + path-qualified wikilink) to the map's Decisions-so-far.
+- **Research findings**: saved as a note at the Research location, linked from the ticket's answer, in place of a pushed `research/<name>` branch.
