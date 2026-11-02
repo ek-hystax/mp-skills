@@ -69,6 +69,10 @@ Write a new note at the matching location (a spec to Spec, a ticket to Tickets a
 
 Read the note at the path or wikilink the user passes. Given a Jira key or a slug, find the feature folder whose name starts with the key or ends with the slug; given a ticket number, read `<feature>/issues/NN-*.md`. Ask when more than one note matches.
 
+## When a skill queries open tickets
+
+Scan the Tickets notes in the project folder by frontmatter `status`. Skip wayfinder children (notes whose `parent` links a `map`): an empty `status` means "open" for them, not "never triaged", so they never belong in a triage bucket.
+
 ## Wayfinding operations
 
 Used by `/wayfinder`. The **map** is a note with one **child** note per ticket, both in the effort's feature folder.
