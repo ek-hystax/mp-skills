@@ -22,7 +22,7 @@ Skills cite these locations by name. Paths are relative to the project folder; c
 
 `<feature>` is the feature folder's name; a `<slug>` is short kebab-case. The glossary and ADRs are in the domain doc.
 
-**A Jira key arrives after the feature folder exists**: rename `<slug>/` to `<KEY>-<slug>/`, rewrite every wikilink containing `workspaces/<project>/<slug>/` anywhere in the workspaces root, and set `jira: <KEY>` in the spec and its tickets. A rename done inside Obsidian rewrites the links itself.
+**A Jira key arrives after the feature folder exists**: rename `<slug>/` to `<KEY>-<slug>/`, rewrite every wikilink containing `workspaces/<project>/<slug>/` anywhere in the workspaces root, set `jira: <KEY>` in the spec and its tickets, and set the spec's `feature:` to the new folder name. A rename done inside Obsidian rewrites the links itself.
 
 ## Note format
 
@@ -47,7 +47,8 @@ Ticket:
 ---
 type: ticket # or research, prototype, grilling, task
 status: ready-for-agent
-parent: "[[workspaces/<project>/<feature>/spec|Spec]]"
+category: # bug or enhancement, set by triage; optional
+parent: "[[workspaces/<project>/<feature>/spec|Spec]]" # omitted when there is no spec note
 blocked_by: # [] when nothing blocks it
   - "[[workspaces/<project>/<feature>/issues/01-<slug>|01 <Ticket title>]]"
 jira:
@@ -63,7 +64,7 @@ created: 2026-11-02
 
 ## When a skill says "publish to the issue tracker"
 
-Write a new note at the matching location (a spec to Spec, a ticket to Tickets at the next free `NN`) with the frontmatter above. Applying a triage label means setting `status`. Closing a ticket means appending the reason under `## Comments`, then setting `status: done` (or `wontfix`).
+Write a new note at the matching location (a spec to Spec, a ticket to Tickets at the next free `NN`) with the frontmatter above. Applying a triage label means setting `status` (`category` for a category role). Closing a ticket means appending the reason under `## Comments`, then setting `status: done` (or `wontfix`).
 
 ## When a skill says "fetch the relevant ticket"
 
@@ -78,7 +79,7 @@ Scan the Tickets notes in the project folder by frontmatter `status`. Skip wayfi
 Used by `/wayfinder`. The **map** is a note with one **child** note per ticket, both in the effort's feature folder.
 
 - **Map**: `<feature>/map.md` with frontmatter `type: map`, `project`, `created`, holding the Notes / Decisions-so-far / Fog body.
-- **Child ticket**: `<feature>/issues/NN-<slug>.md`, numbered from `01`, with the question in the body. Frontmatter: `type` (`research`/`prototype`/`grilling`/`task`), `status` left empty while open, `parent: "[[workspaces/<project>/<feature>/map|Map]]"`, `blocked_by`, `created`. Children never take a triage status other than `wontfix`.
+- **Child ticket**: `<feature>/issues/NN-<slug>.md` at the next free `NN`, with the question in the body. Frontmatter: `type` (`research`/`prototype`/`grilling`/`task`), `status` left empty while open, `parent: "[[workspaces/<project>/<feature>/map|Map]]"`, `blocked_by`, `created`. Children never take a triage status other than `wontfix`.
 - **Blocking**: the `blocked_by` wikilinks. A ticket is unblocked when every note it lists has `status: resolved` or `wontfix`.
 - **Frontier**: scan `<feature>/issues/` for notes with an empty `status` that are unblocked; first by number wins.
 - **Claim**: set `status: claimed` and save before any work.

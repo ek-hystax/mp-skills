@@ -26,7 +26,7 @@ Look at the current repo to understand its starting state. Read whatever exists;
 - The vault: does `~/.claude/CLAUDE.md` already hold the `## Agent skills (vault)` block? If so, take the vault root from it. Otherwise read Obsidian's `obsidian.json` (`~/Library/Application Support/obsidian/` on macOS, `~/.config/obsidian/` on Linux, `%APPDATA%\obsidian\` on Windows): each entry under `vaults` has a `path`, and the one marked `open` is the likely pick.
 - The repo map (`<vault root>/workspaces/_repos.md`): is `git remote get-url origin` listed, and under which project? Which project folders exist in `workspaces/`, and does the matching one already have `_agents/`?
 - `AGENTS.md` and `CLAUDE.md` at the repo root: does either exist? Is there already an `## Agent skills` section in either?
-- `GLOSSARY.md` and `GLOSSARY-MAP.md` at the repo root, and the legacy `CONTEXT.md` / `CONTEXT-MAP.md`. If a legacy file exists, offer to `git mv` it to its `GLOSSARY` name and rewrite those names in `docs/agents/domain.md`.
+- `GLOSSARY.md` and `GLOSSARY-MAP.md` at the repo root, and the legacy `CONTEXT.md` / `CONTEXT-MAP.md`. If a legacy file exists, once Section A settles on a tracker other than Vault, offer to `git mv` it to its `GLOSSARY` name and rewrite those names in `docs/agents/domain.md`.
 - `docs/adr/` and any `src/*/docs/adr/` directories
 - `docs/agents/`: does this skill's prior output already exist?
 - `.scratch/`: a sign that a local-markdown issue tracker convention is already in use
@@ -51,7 +51,7 @@ Default posture: propose **Vault**. When the user prefers a tracker tied to the 
 - **Local markdown**: issues live as files under `.scratch/<feature>/` in this repo (good for solo projects or repos without a remote)
 - **Other** (Jira, Linear, etc.): ask the user to describe the workflow in one paragraph; the skill will record it as freeform prose
 
-On **Vault**, settle two values. The **vault root** comes from exploration; ask when `obsidian.json` is missing or lists several vaults. The **project** is the repo map's row for this remote; otherwise ask, offering the existing project folders and the repo's name as a new one. A repo with no `origin` remote can't be keyed in the repo map: get one from the user or offer local markdown instead. When the project already has `_agents/` (another repo of the same project set it up), keep it and skip Sections B and C.
+On **Vault**, settle two values. The **vault root** comes from exploration; ask when `obsidian.json` is missing or lists several vaults. The **project** is the repo map's row for this remote (a `-` row counts as unlisted); otherwise ask, offering the existing project folders and the repo's name as a new one. A repo with no `origin` remote can't be keyed in the repo map: get one from the user or offer local markdown instead. When the project already has `_agents/` (another repo of the same project set it up), keep it and skip Sections B and C. When the repo's `CLAUDE.md` or `AGENTS.md` already has an `## Agent skills` block, skills keep using it over the vault: tell the user, who removes it if they still want Vault.
 
 For the other options, record the choice in `docs/agents/issue-tracker.md`. The GitHub and GitLab templates carry a "PRs as a request surface" flag, defaulted **off**. Leave it off and don't raise it: a user who wants external PRs in the triage queue can flip the flag in the file later.
 
@@ -84,16 +84,16 @@ Let them edit before writing.
 
 ### 4. Write
 
-**Vault mode** writes only into the vault and the global `~/.claude/CLAUDE.md`. Replace `<project>` in every template with the project folder's name.
+**Vault mode** writes only into the vault and the global `~/.claude/CLAUDE.md`. In the `_agents/` templates and `tickets.base`, replace `<project>` with the project folder's name.
 
 1. `_agents/` in `<vault root>/workspaces/<project>/`, unless it already exists: `issue-tracker.md` from [issue-tracker-vault.md](./issue-tracker-vault.md), `domain.md` from [domain-vault.md](./domain-vault.md), `triage-labels.md` from [triage-labels-vault.md](./triage-labels-vault.md).
-2. The repo map: create `<vault root>/workspaces/_repos.md` from [repos-map.md](./repos-map.md) if missing, then append `| <remote URL> | <project> | <yyyy-mm-dd> |` unless this remote is already listed.
+2. The repo map: create `<vault root>/workspaces/_repos.md` from [repos-map.md](./repos-map.md) if missing, then record `| <remote URL> | <project> | <yyyy-mm-dd> |` for this remote: append it when the remote is unlisted, replace the row in place when its project is `-`, and leave a row naming a project as it is.
 3. `<vault root>/workspaces/<project>/_tickets.base` from [tickets.base](./tickets.base) if missing: an Obsidian Base grouping the project's tickets by `status`.
 4. The global block: if `~/.claude/CLAUDE.md` has no `## Agent skills (vault)` heading, append [global-claude-block.md](./global-claude-block.md) with `<vault root>` replaced by the vault's absolute path, creating the file if needed. An existing block stays untouched.
 
 Vault mode is done when those files exist and `git status` in the repo shows nothing new. Go to step 5.
 
-The rest of this step covers the other trackers.
+The rest of this step covers the other trackers. When `~/.claude/CLAUDE.md` holds the `## Agent skills (vault)` block and the repo has an `origin` remote, also set this remote's row in the repo map to project `-` (replace its row, or append one, creating `_repos.md` from [repos-map.md](./repos-map.md) if missing), so the vault never overrides this choice.
 
 **Pick the file to edit:**
 

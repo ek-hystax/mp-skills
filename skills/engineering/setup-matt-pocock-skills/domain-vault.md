@@ -6,6 +6,7 @@ How the engineering skills should consume this project's domain documentation wh
 
 - **`GLOSSARY.md`** in the project folder: the **project glossary**.
 - **`_adr/`** in the project folder: read ADRs that touch the area you're about to work in.
+- **`GLOSSARY.md`** and **`docs/adr/`** in the repo, if it has them: the team shares these, so read them and leave them as they are. New terms and ADRs go to the vault files above.
 
 If any of these files don't exist, **proceed silently**. Don't flag their absence; don't suggest creating them upfront. The `/domain-modeling` skill (reached via `/grill-with-docs` and `/improve-codebase-architecture`) creates them lazily when terms or decisions actually get resolved.
 
@@ -33,6 +34,6 @@ If the concept you need isn't in the glossary yet, that's a signal: either you'r
 
 ## Flag ADR conflicts
 
-If your output contradicts an existing ADR, surface it explicitly rather than silently overriding:
+If your output contradicts an existing ADR (in the vault or the repo), surface it explicitly rather than silently overriding:
 
 > _Contradicts ADR-0007 (event-sourced orders), but worth reopening because…_

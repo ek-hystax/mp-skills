@@ -10,4 +10,6 @@ The skills speak in terms of five canonical triage roles. In this project a role
 | `ready-for-human`         | `ready-for-human` | Requires human implementation            |
 | `wontfix`                 | `wontfix`         | Will not be actioned                     |
 
+The two category roles, `bug` and `enhancement`, go in the frontmatter `category` field instead: applying one means setting `category:` to the role name.
+
 Outside triage, `status` also takes `claimed` and `resolved` (wayfinder tickets) and `done` (finished tickets). See the tracker doc.

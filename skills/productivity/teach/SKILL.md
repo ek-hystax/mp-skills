@@ -12,7 +12,7 @@ The user has asked you to teach them something. This is a stateful request - the
 The **workspace** is the directory that holds the user's learning state. Resolve it at the start of every session, taking the first that applies:
 
 1. The current directory, if it holds a `MISSION.md` (an existing teach workspace).
-2. If the Agent skills block (the `## Agent skills (vault)` section of the user's global `CLAUDE.md`) names a vault root: `<vault root>/Education/<Topic>/`, with the topic in Title Case so it reads as an Obsidian folder name (`Education/Rust Ownership/`). Reuse the folder if it exists; otherwise create it when you first write to it.
+2. If the Agent skills block (the `## Agent skills (vault)` section of the user's global `CLAUDE.md`) names a vault root: `<vault root>/Education/<Topic>/`, with the topic in Title Case so it reads as an Obsidian folder name (`Education/Rust Ownership/`). Reuse the folder if it exists. When no folder matches the topic exactly, or `/teach` has no topic, list the `Education/*/` folders that hold a `MISSION.md` and ask which to resume, or confirm a new one; create a new folder when you first write to it.
 3. The current directory.
 
 When the workspace has no `MISSION.md` yet (a first session), tell the user its path before you start teaching.
