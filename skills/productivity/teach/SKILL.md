@@ -9,7 +9,15 @@ The user has asked you to teach them something. This is a stateful request - the
 
 ## Teaching Workspace
 
-Treat the current directory as a teaching workspace. Workspace paths (`./lessons/` and the rest) resolve from the directory `/teach` was run in; only the `*-FORMAT.md` links resolve from this skill's folder. The state of their learning is captured in this directory in several files:
+The **workspace** is the directory that holds the user's learning state. Resolve it at the start of every session, taking the first that applies:
+
+1. The current directory, if it holds a `MISSION.md` (an existing teach workspace).
+2. If the Agent skills block (the `## Agent skills (vault)` section of the user's global `CLAUDE.md`) names a vault root: `<vault root>/Education/<Topic>/`, with the topic in Title Case so it reads as an Obsidian folder name (`Education/Rust Ownership/`). Reuse the folder if it exists; otherwise create it when you first write to it.
+3. The current directory.
+
+When the workspace has no `MISSION.md` yet (a first session), tell the user its path before you start teaching.
+
+Workspace paths (`./lessons/` and the rest) resolve from the workspace; only the `*-FORMAT.md` links resolve from this skill's folder. The state of their learning is captured in the workspace in several files:
 
 - `MISSION.md`: A document capturing the _reason_ the user is interested in the topic. This should be used to ground all teaching. Use the format in [MISSION-FORMAT.md](./MISSION-FORMAT.md).
 - `./reference/*.html`: A directory of reference materials. These are the compressed learnings from the lessons - cheat sheets, reference algorithms, syntax, yoga poses, glossaries. They are the raw units of learning. They should be beautiful documents which print out well, and are designed for quick reference.
