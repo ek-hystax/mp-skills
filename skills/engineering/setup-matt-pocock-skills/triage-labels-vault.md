@@ -13,3 +13,5 @@ The skills speak in terms of five canonical triage roles. In this project a role
 The two category roles, `bug` and `enhancement`, go in the frontmatter `category` field instead: applying one means setting `category:` to the role name.
 
 Outside triage, `status` also takes `claimed` and `resolved` (wayfinder tickets) and `done` (finished tickets). See the tracker doc.
+
+Applying a role also swaps the status emoji at the start of the ticket's H1, per the tracker doc's **Status emoji** table (`needs-triage` 📥, `needs-info` ❓, `ready-for-agent` 🤖, `ready-for-human` 🙋, `wontfix` 🚫).

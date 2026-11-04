@@ -60,6 +60,20 @@ created: 2026-11-02
 
 **Status**: one of the five triage roles from `triage-labels.md` (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`), `claimed` or `resolved` (wayfinder tickets), or `done` (finished). A finished ticket stays in place with `status: done`. A ticket is unblocked when every note in its `blocked_by` is `done` or `wontfix`.
 
+**Status emoji**: every ticket's H1 starts with its status emoji and a space, so the status shows wherever the title does (`# 🤖 03: Export CSV`). Whenever you set or change a ticket's `status`, swap that leading emoji in the same edit. The file name never changes, so links stay valid. A status not in this table gets no emoji.
+
+| `status`          | Emoji |
+| ----------------- | ----- |
+| `needs-triage`    | 📥    |
+| `needs-info`      | ❓    |
+| `ready-for-agent` | 🤖    |
+| `ready-for-human` | 🙋    |
+| `claimed`         | 🚧    |
+| `resolved`        | 💡    |
+| `done`            | ✅    |
+| `wontfix`         | 🚫    |
+| empty (open wayfinder child) | ⚪ |
+
 **Comments**: append to the bottom of the note under a `## Comments` heading (create it on the first comment), each comment starting with its date in bold: `**2026-11-02**: ...`.
 
 ## When a skill says "publish to the issue tracker"
