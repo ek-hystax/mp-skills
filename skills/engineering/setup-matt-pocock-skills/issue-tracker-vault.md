@@ -12,7 +12,7 @@ Skills cite these locations by name. Paths are relative to the project folder; c
 | -------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------- |
 | Feature folder | `<KEY>-<slug>/` when a Jira key is known (`KF-1499-roi-tabs/`), else `<slug>/` | (folder)                                              |
 | Spec           | `<feature>/spec.md`                                                            | `spec`                                                |
-| Tickets        | `<feature>/issues/NN-<slug>.md`, numbered from `01`                            | `ticket`, `research`, `prototype`, `grilling`, `task` |
+| Tickets        | `<feature>/issues/NN <emoji> <slug>.md` (see **Status emoji**), numbered from `01`                            | `ticket`, `research`, `prototype`, `grilling`, `task` |
 | Map            | `<feature>/map.md`                                                             | `map`                                                 |
 | Research       | `_research/<slug>.md`                                                          | `research-note`                                       |
 | Questionnaires | `_questionnaires/<slug>.md`                                                    | `questionnaire`                                       |
@@ -50,7 +50,7 @@ status: ready-for-agent
 category: # bug or enhancement, set by triage; optional
 parent: "[[workspaces/<project>/<feature>/spec|Spec]]" # omitted when there is no spec note
 blocked_by: # [] when nothing blocks it
-  - "[[workspaces/<project>/<feature>/issues/01-<slug>|01 <Ticket title>]]"
+  - "[[workspaces/<project>/<feature>/issues/01 ✅ <slug>|01 <Ticket title>]]"
 jira:
 created: 2026-11-02
 ---
@@ -60,7 +60,12 @@ created: 2026-11-02
 
 **Status**: one of the five triage roles from `triage-labels.md` (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`), `claimed` or `resolved` (wayfinder tickets), or `done` (finished). A finished ticket stays in place with `status: done`. A ticket is unblocked when every note in its `blocked_by` is `done` or `wontfix`.
 
-**Status emoji**: every ticket's H1 starts with its status emoji and a space, so the status shows wherever the title does (`# 🤖 03: Export CSV`). Whenever you set or change a ticket's `status`, swap that leading emoji in the same edit. The file name never changes, so links stay valid. A status not in this table gets no emoji.
+**Status emoji**: a ticket's file name carries its status emoji between the number and the slug (`03 🤖 export-csv.md`), so the file list shows every ticket's status. A status not in this table gets no emoji (`03 export-csv.md`). The H1 stays plain (`# 03: Export CSV`). Whenever you set or change a ticket's `status`, in the same step:
+
+1. Rename the file to the new emoji (`git mv` when the vault is a git repo).
+2. Rewrite every wikilink to the old path in every note under the vault root: replace `<feature>/issues/<old name>` with `<feature>/issues/<new name>` inside `[[...]]`, keeping any `|alias` or `#heading`. Obsidian rewrites links only for renames made inside Obsidian, so a rename from outside must rewrite them itself.
+
+Find a ticket by its number (`03 *.md`), never by its full file name, since the name changes with the status.
 
 | `status`          | Emoji |
 | ----------------- | ----- |
@@ -82,7 +87,7 @@ Write a new note at the matching location (a spec to Spec, a ticket to Tickets a
 
 ## When a skill says "fetch the relevant ticket"
 
-Read the note at the path or wikilink the user passes. Given a Jira key or a slug, find the feature folder whose name starts with the key or ends with the slug; given a ticket number, read `<feature>/issues/NN-*.md`. Ask when more than one note matches.
+Read the note at the path or wikilink the user passes. Given a Jira key or a slug, find the feature folder whose name starts with the key or ends with the slug; given a ticket number, read `<feature>/issues/NN *.md` (older tickets: `NN-*.md`). Ask when more than one note matches.
 
 ## When a skill queries open tickets
 
@@ -93,7 +98,7 @@ Scan the Tickets notes in the project folder by frontmatter `status`. Skip wayfi
 Used by `/wayfinder`. The **map** is a note with one **child** note per ticket, both in the effort's feature folder.
 
 - **Map**: `<feature>/map.md` with frontmatter `type: map`, `project`, `created`, holding the Notes / Decisions-so-far / Fog body.
-- **Child ticket**: `<feature>/issues/NN-<slug>.md` at the next free `NN`, with the question in the body. Frontmatter: `type` (`research`/`prototype`/`grilling`/`task`), `status` left empty while open, `parent: "[[workspaces/<project>/<feature>/map|Map]]"`, `blocked_by`, `created`. Children never take a triage status other than `wontfix`.
+- **Child ticket**: `<feature>/issues/NN ⚪ <slug>.md` at the next free `NN`, with the question in the body. Frontmatter: `type` (`research`/`prototype`/`grilling`/`task`), `status` left empty while open, `parent: "[[workspaces/<project>/<feature>/map|Map]]"`, `blocked_by`, `created`. Children never take a triage status other than `wontfix`.
 - **Blocking**: the `blocked_by` wikilinks. A ticket is unblocked when every note it lists has `status: resolved` or `wontfix`.
 - **Frontier**: scan `<feature>/issues/` for notes with an empty `status` that are unblocked; first by number wins.
 - **Claim**: set `status: claimed` and save before any work.
