@@ -8,11 +8,6 @@ filters:
         - 'type == "prototype"'
         - 'type == "grilling"'
         - 'type == "task"'
-formulas:
-  status_icon: 'if(status.isEmpty(), "⚪", if(status == "needs-triage", "📥", if(status == "needs-info", "❓", if(status == "ready-for-agent", "🤖", if(status == "ready-for-human", "🙋", if(status == "claimed", "🚧", if(status == "resolved", "💡", if(status == "done", "✅", if(status == "wontfix", "🚫", "")))))))))'
-properties:
-  formula.status_icon:
-    displayName: " "
 views:
   - type: table
     name: Tickets by status
@@ -20,7 +15,6 @@ views:
       property: note.status
       direction: ASC
     order:
-      - formula.status_icon
       - file.name
       - note.type
       - note.status
