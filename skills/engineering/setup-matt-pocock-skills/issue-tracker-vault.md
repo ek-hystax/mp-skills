@@ -83,7 +83,7 @@ Find a ticket by its number (`03 *.md`), never by its full file name, since the 
 
 ## When a skill says "publish to the issue tracker"
 
-Write a new note at the matching location (a spec to Spec, a ticket to Tickets at the next free `NN`) with the frontmatter above. Applying a triage label means setting `status` (`category` for a category role). Closing a ticket means appending the reason under `## Comments`, then setting `status: done` (or `wontfix`).
+Write a new note at the matching location (a spec to Spec, a ticket to Tickets at the next free `NN`) with the frontmatter above. Applying a triage label means setting `status` and, in the same step, the file name's emoji (`category` for a category role, which doesn't rename). Closing a ticket means appending the reason under `## Comments`, then setting `status: done` (or `wontfix`) and renaming the file to ✅ (or 🚫) per **Status emoji**.
 
 ## When a skill says "fetch the relevant ticket"
 
@@ -101,7 +101,7 @@ Used by `/wayfinder`. The **map** is a note with one **child** note per ticket, 
 - **Child ticket**: `<feature>/issues/NN ⚪ <slug>.md` at the next free `NN`, with the question in the body. Frontmatter: `type` (`research`/`prototype`/`grilling`/`task`), `status` left empty while open, `parent: "[[workspaces/<project>/<feature>/map|Map]]"`, `blocked_by`, `created`. Children never take a triage status other than `wontfix`.
 - **Blocking**: the `blocked_by` wikilinks. A ticket is unblocked when every note it lists has `status: resolved` or `wontfix`.
 - **Frontier**: scan `<feature>/issues/` for notes with an empty `status` that are unblocked; first by number wins.
-- **Claim**: set `status: claimed` and save before any work.
-- **Resolve**: append the answer under an `## Answer` heading, set `status: resolved`, then append a context pointer (gist + path-qualified wikilink aliased with the ticket's title) to the map's Decisions-so-far.
-- **Rule out of scope**: append the reason under `## Comments`, then set `status: wontfix`.
+- **Claim**: set `status: claimed`, rename the file to 🚧 per **Status emoji**, and save before any work.
+- **Resolve**: append the answer under an `## Answer` heading, set `status: resolved` and rename the file to 💡 per **Status emoji**, then append a context pointer (gist + path-qualified wikilink aliased with the ticket's title) to the map's Decisions-so-far.
+- **Rule out of scope**: append the reason under `## Comments`, then set `status: wontfix` and rename the file to 🚫 per **Status emoji**.
 - **Research findings**: saved as a note at the Research location, linked from the ticket's answer, in place of a pushed `research/<name>` branch.
