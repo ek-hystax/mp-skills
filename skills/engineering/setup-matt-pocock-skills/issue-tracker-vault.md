@@ -52,13 +52,16 @@ parent: "[[workspaces/<project>/<feature>/spec|Spec]]" # omitted when there is n
 blocked_by: # [] when nothing blocks it
   - "[[workspaces/<project>/<feature>/issues/01 ✅ <slug>|01 <Ticket title>]]"
 jira:
+worktree: # absolute path of the checkout holding the work; set only while in-progress or in-review
+branch: # that checkout's branch; same lifetime
+preview: # URL of the work's local deployment, when one is up; same lifetime
 created: 2026-11-02
 ---
 ```
 
 **Links**: path-qualified wikilinks from the vault root, without `.md`, with an alias: `[[workspaces/<project>/<feature>/spec|Spec]]`. Every feature has a `spec.md`, so a bare `[[spec]]` is ambiguous.
 
-**Status**: one of the five triage roles from `triage-labels.md` (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`), `claimed` or `resolved` (wayfinder tickets), or `done` (finished). A finished ticket stays in place with `status: done`. A ticket is unblocked when every note in its `blocked_by` is `done` or `wontfix`.
+**Status**: one of the five triage roles from `triage-labels.md` (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`), `in-progress` (someone is building it) or `in-review` (built, staged, waiting for the user's approval), `claimed` or `resolved` (wayfinder tickets), or `done` (finished). A finished ticket stays in place with `status: done`. A ticket is unblocked when every note in its `blocked_by` is `done` or `wontfix`.
 
 **Status emoji**: a ticket's file name carries its status emoji between the number and the slug (`03 🤖 export-csv.md`), so the file list shows every ticket's status. A status not in this table gets no emoji (`03 export-csv.md`). The H1 stays plain (`# 03: Export CSV`). Whenever you set or change a ticket's `status`, in the same step:
 
@@ -73,6 +76,8 @@ Find a ticket by its number (`03 *.md`), never by its full file name, since the 
 | `needs-info`      | ❓    |
 | `ready-for-agent` | 🤖    |
 | `ready-for-human` | 🙋    |
+| `in-progress`     | 🔨    |
+| `in-review`       | 👀    |
 | `claimed`         | 🚧    |
 | `resolved`        | 💡    |
 | `done`            | ✅    |
@@ -83,7 +88,16 @@ Find a ticket by its number (`03 *.md`), never by its full file name, since the 
 
 ## When a skill says "publish to the issue tracker"
 
-Write a new note at the matching location (a spec to Spec, a ticket to Tickets at the next free `NN`) with the frontmatter above. Applying a triage label means setting `status` and, in the same step, the file name's emoji (`category` for a category role, which doesn't rename). Closing a ticket means appending the reason under `## Comments`, then setting `status: done` (or `wontfix`) and renaming the file to ✅ (or 🚫) per **Status emoji**.
+Write a new note at the matching location (a spec to Spec, a ticket to Tickets at the next free `NN`) with the frontmatter above. Applying a triage label means setting `status` and, in the same step, the file name's emoji (`category` for a category role, which doesn't rename). Closing a ticket means appending the reason under `## Comments`, then setting `status: done` (or `wontfix`), emptying `worktree`, `branch` and `preview`, and renaming the file to ✅ (or 🚫) per **Status emoji**.
+
+## Working a ticket
+
+The ticket shows the user where its work is while that work is open. Wayfinder children use **Claim** instead.
+
+- **Start work**: before writing any code, set `status: in-progress`, `worktree` to the absolute path of the checkout the work happens in (`git rev-parse --show-toplevel` there), and `branch` to its branch, then rename the file to 🔨 per **Status emoji**. A ticket already `in-progress` with this `worktree` is started: leave it.
+- **Record a deployment**: when a local deployment of the work comes up, set `preview` to its URL.
+- **Hold for review**: when the work is staged or committed but waits for the user's approval, set `status: in-review` and rename the file to 👀. `worktree`, `branch` and `preview` stay.
+- **Release**: when the work is abandoned, append the reason under `## Comments`, set `status: ready-for-agent`, empty `worktree`, `branch` and `preview`, and rename the file to 🤖.
 
 ## When a skill says "fetch the relevant ticket"
 
@@ -91,7 +105,7 @@ Read the note at the path or wikilink the user passes. Given a Jira key or a slu
 
 ## When a skill queries open tickets
 
-Scan the Tickets notes in the project folder by frontmatter `status`. Skip wayfinder children (notes whose `parent` links a `map`): an empty `status` means "open" for them, not "never triaged", so they never belong in a triage bucket.
+Scan the Tickets notes in the project folder by frontmatter `status`. Skip wayfinder children (notes whose `parent` links a `map`): an empty `status` means "open" for them, not "never triaged", so they never belong in a triage bucket. `in-progress` and `in-review` tickets are taken: they belong in no triage bucket and no skill picks them up as new work.
 
 ## Wayfinding operations
 

@@ -20,5 +20,7 @@ views:
       - note.status
       - note.parent
       - note.blocked_by
+      - note.worktree
+      - note.preview
       - note.jira
       - note.created

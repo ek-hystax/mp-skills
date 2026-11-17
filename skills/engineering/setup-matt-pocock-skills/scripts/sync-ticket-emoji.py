@@ -25,6 +25,8 @@ EMOJI = {
     "needs-info": "❓",
     "ready-for-agent": "🤖",
     "ready-for-human": "🙋",
+    "in-progress": "🔨",
+    "in-review": "👀",
     "claimed": "🚧",
     "resolved": "💡",
     "done": "✅",

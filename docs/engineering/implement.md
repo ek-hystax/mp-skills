@@ -50,7 +50,11 @@ The "pre-agreed" part matters, and it is also the skill's weakest point. Nothing
 
 **It finished, but my ticket is still open and the acceptance criteria are still unchecked.**
 
-Correct, and expected. `implement` has no completion step. It ends at the commit and never touches the work item. This is the same on GitHub Issues and on the local markdown tracker, so it is not a tracker integration problem. It also does not act on the findings `code-review` produced, and does not tick the `- [ ]` boxes on the originating issue. Close the ticket and reconcile the criteria yourself. This matters most on a dependency chain, because `to-tickets` defines the frontier as tickets whose blockers are all closed. If nothing gets closed, nothing ever becomes visibly unblocked.
+Correct, and expected. `implement` has no completion step. It ends at the commit and never touches the work item. This is the same on GitHub Issues and on the local markdown tracker, so it is not a tracker integration problem. It also does not act on the findings `code-review` produced, and does not tick the `- [ ]` boxes on the originating issue. Close the ticket and reconcile the criteria yourself. The Obsidian vault tracker is the exception: there `implement` closes the ticket when it commits. This matters most on a dependency chain, because `to-tickets` defines the frontier as tickets whose blockers are all closed. If nothing gets closed, nothing ever becomes visibly unblocked.
+
+**Several agents are building tickets at once. Where is each one working?**
+
+On the Obsidian vault tracker, the ticket says. `implement` marks a ticket `in-progress` before it writes code, which renames the file to 🔨, and writes the checkout's absolute path and branch into the ticket's `worktree` and `branch` fields. A local deployment's URL goes in `preview`. When you asked to review the work yourself, the ticket moves to `in-review` 👀 and keeps those fields until the work lands. The project's `_tickets.base` board shows `worktree` and `preview` as columns. Other trackers get none of this.
 
 **Can I point it at all my tickets at once, or run several in parallel?**
 
