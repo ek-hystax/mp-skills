@@ -5,13 +5,13 @@ argument-hint: "Base branch, ticket, or PR description draft (optional)"
 disable-model-invocation: true
 ---
 
-A **cold read** sees a branch the way a teammate reviewing the PR sees it: the shared ticket, the PR description and the repository, nothing else. The author's notes, specs and recorded decisions make the author's own reviews agree with the author. A cold read has none of that. Its findings get checked by cold verifiers too, because the session running this skill holds the same context that made the decisions, so it never decides whether a finding is real.
+A **cold read** sees a branch the way a teammate reviewing it sees it: the shared ticket, the PR description when one exists, and the code, nothing else. The author's notes, specs and recorded decisions make the author's own reviews agree with the author. A cold read has none of that. Its findings get checked by cold verifiers too, because the session running this skill holds the same context that made the decisions, so it never decides whether a finding is real.
 
 ## 1. Pin the target
 
 - **Checkout**: the worktree the user names, else the current one.
 - **Base**: the branch the PR will target. The user's message, else the repository's default branch.
-- **Diff**: `git diff <base>...HEAD`, the committed branch as it will be pushed. If the tree has uncommitted changes, tell the user they are not part of the read.
+- **Diff**: the whole change, so nothing needs committing first: everything the branch adds on top of the base, whether committed, staged, unstaged or untracked. That is `git diff $(git merge-base <base> HEAD)` plus the files from `git ls-files --others --exclude-standard`. The user's message can narrow it: committed and staged, leaving unstaged and untracked work out (`git diff --cached $(git merge-base <base> HEAD)`), or committed only (`git diff <base>...HEAD`).
 - **Workspace**: the feature folder the user names, else the one the tracker doc locates from the ticket key the branch carries. With neither, the conversation is the only record of the review: tell the user so.
 
 Confirm the diff is non-empty before going on.
@@ -21,8 +21,10 @@ Confirm the diff is non-empty before going on.
 The **packet** is everything a reviewer gets, so it holds only what a teammate can open:
 
 - **Ticket**: the issue as filed in the tracker the team shares, as the reviewer would see it: title, description, acceptance criteria, and every comment on it, in order with author and date. Comments often carry requirements the description never caught up with. Leave out private notes, specs, and the author's personal tracker.
-- **PR description**: the draft the user gives, else the body of the PR if one is already open, else call the Skill tool with "pr" to draft one from the diff and the ticket. Show the user the draft you will use.
+- **PR description**, when one exists: the draft the user gives, else the body of the PR if one is already open. Locally, before any PR, there is none, and the ticket and the code are the whole packet.
 - **Checkout and diff command** from step 1.
+
+Tell the user what the packet holds before spawning anyone.
 
 ## 3. Read cold
 
@@ -76,11 +78,11 @@ Save the PR description lines in the last round's note as well.
 
 With a workspace, each round gets one note at the tracker doc's **Reviews** location, with the slug `cold-review-<N>`, where `<N>` is the next free round number in that folder. Without one, skip the note.
 
-Frontmatter: the fields the tracker doc gives every note, plus `feature`, `jira`, `branch`, `base`, `reviewed_sha`, `round` and `reviewers` (the models).
+Frontmatter: the fields the tracker doc gives every note, plus `feature`, `jira`, `branch`, `base`, `reviewed_sha` (HEAD at the read), `uncommitted` (true when the read included uncommitted work), `round` and `reviewers` (the models).
 
 Body:
 
-- **Packet**: the ticket's key and title, and the PR description the reviewers saw, verbatim.
+- **Packet**: the ticket's key and title, and the PR description the reviewers saw, verbatim, or "none".
 - **Findings**: one heading per finding, most severe first, carrying what is wrong, file and line, the scenario, the reviewers who raised it, lens, severity, the verdict with the verifier's reason, and the class. Add the user's call and the outcome (fix commit or uncommitted fix, PR description line, follow-up link) as they happen.
 - **Refuted**: one line each, with the verifier's reason.
 - **Checked and fine**: each reviewer's per-lens lines.
