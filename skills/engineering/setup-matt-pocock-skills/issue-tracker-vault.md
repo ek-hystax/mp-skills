@@ -2,7 +2,7 @@
 
 Specs, tickets and every other skill artifact for this project live as notes in the Obsidian vault, in the **project folder** `workspaces/<project>/` (the folder holding this `_agents/`). Nothing is written to the repo.
 
-Jira stays the team's tracker, and the user updates it by hand. Skills never read, create or edit Jira issues: a note's `jira:` field only records a key the user gave or the current branch name carries (`feature/KF-1234_roi-tabs` carries `KF-1234`).
+Jira stays the team's tracker, and the user updates it by hand. Skills never create or edit Jira issues, and read one (description and comments) only when a skill asks for the ticket as the team sees it. A note's `jira:` field only records a key the user gave or the current branch name carries (`feature/KF-1234_roi-tabs` carries `KF-1234`).
 
 ## Artifact locations
 
@@ -17,6 +17,7 @@ Skills cite these locations by name. Paths are relative to the project folder; c
 | Research       | `_research/<slug>.md`                                                          | `research-note`                                       |
 | Questionnaires | `_questionnaires/<slug>.md`                                                    | `questionnaire`                                       |
 | Handoffs       | `_handoffs/<yyyy-mm-dd>-<slug>.md`                                             | `handoff`                                             |
+| Reviews        | `<feature>/reviews/<yyyy-mm-dd>-<slug>.md`                                     | `review`                                              |
 | Reports        | `_reports/architecture-review-<timestamp>.html`                                | (HTML, no frontmatter)                                |
 | Out-of-scope   | `_out-of-scope/<slug>.md`                                                      | `out-of-scope`                                        |
 

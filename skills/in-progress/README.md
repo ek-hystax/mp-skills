@@ -17,3 +17,4 @@ npx skills@latest add mattpocock/skills --skill=<name>
 - **[software-factory](./software-factory/SKILL.md)**: Shared language for designing a software factory: the tasks it runs and the services it plugs into. Call it alongside a grilling session. User-invoked.
 - **[dispatch](./dispatch/SKILL.md)**: Dispatch subagents to work tickets in their own worktrees, hold the work staged for review, then land it on approval.
 - **[fresh-eye-review](./fresh-eye-review/SKILL.md)**: Review a change with a panel of subagents on different models, each blind to the conversation, then merge their findings with a verdict on each.
+- **[cold-review](./cold-review/SKILL.md)**: Review a branch before its PR opens, as a colleague without your context would: blind reviewers, blind verifiers, and every decision they challenge put back to you. User-invoked.
