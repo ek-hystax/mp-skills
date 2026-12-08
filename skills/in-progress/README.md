@@ -18,4 +18,4 @@ npx skills@latest add mattpocock/skills --skill=<name>
 - **[dispatch](./dispatch/SKILL.md)**: Dispatch subagents to work tickets in their own worktrees, hold the work staged for review, then land it on approval.
 - **[fresh-eye-review](./fresh-eye-review/SKILL.md)**: Review a change with a panel of subagents on different models, each blind to the conversation and to the reasons behind recorded decisions, then have blind verifiers check every finding.
 - **[review-lenses](./review-lenses/SKILL.md)**: The reviewer's brief that fresh-eye-review and cold-review hand their panels: scope, the lenses from ripple to test strength, and the report format. User-invoked.
-- **[cold-review](./cold-review/SKILL.md)**: Review a branch before its PR opens, as a colleague without your context would: blind reviewers, blind verifiers, and every decision they challenge put back to you. User-invoked.
+- **[cold-review](./cold-review/SKILL.md)**: Review your branch before its PR opens, or a teammate's PR, as a reviewer without the author's context would: blind reviewers, blind verifiers, and every finding put back to you to fix, keep, post or drop. User-invoked.
