@@ -16,5 +16,6 @@ npx skills@latest add mattpocock/skills --skill=<name>
 - **[setup-ts-deep-modules](./setup-ts-deep-modules/SKILL.md)**: Wire dependency-cruiser into a TypeScript repo so each package is a deep module: implementation hidden in subfolders, reachable only through its entry-point files, tests exercising it through those. User-invoked.
 - **[software-factory](./software-factory/SKILL.md)**: Shared language for designing a software factory: the tasks it runs and the services it plugs into. Call it alongside a grilling session. User-invoked.
 - **[dispatch](./dispatch/SKILL.md)**: Dispatch subagents to work tickets in their own worktrees, hold the work staged for review, then land it on approval.
-- **[fresh-eye-review](./fresh-eye-review/SKILL.md)**: Review a change with a panel of subagents on different models, each blind to the conversation, then merge their findings with a verdict on each.
+- **[fresh-eye-review](./fresh-eye-review/SKILL.md)**: Review a change with a panel of subagents on different models, each blind to the conversation and to the reasons behind recorded decisions, then have blind verifiers check every finding.
+- **[review-lenses](./review-lenses/SKILL.md)**: The reviewer's brief that fresh-eye-review and cold-review hand their panels: scope, the lenses from ripple to test strength, and the report format. User-invoked.
 - **[cold-review](./cold-review/SKILL.md)**: Review a branch before its PR opens, as a colleague without your context would: blind reviewers, blind verifiers, and every decision they challenge put back to you. User-invoked.

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Review Lenses"
+  short_description: "Review a change through a fixed set of lenses"
+policy:
+  allow_implicit_invocation: false

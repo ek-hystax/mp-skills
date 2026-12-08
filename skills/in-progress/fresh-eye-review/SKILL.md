@@ -1,15 +1,15 @@
 ---
 name: fresh-eye-review
-description: "Review a change with a panel of subagents on different models, each blind to this conversation, then merge their findings. Use when the user asks for a fresh-eye review, independent reviews, or a review by several named models."
+description: "Review a change with a panel of subagents on different models, each blind to this conversation, then have blind verifiers check their findings. Use when the user asks for a fresh-eye review, independent reviews, or a review by several named models."
 ---
 
-A **panel** reviews the change: one reviewer per model, at least two models, each starting with a fresh context window and nothing from this conversation. Different models miss different things, and a finding two reviewers reach on their own outweighs either alone. The blindness is the point: you are anchored on the work, the panel is not.
+A **panel** reviews the change: one reviewer per model, at least two models, each starting with a fresh context window and nothing from this conversation. Different models miss different things, and a finding two reviewers reach on their own outweighs either alone. The blindness is the point: you are anchored on the work, the panel is not. It reaches past the panel too: the panel gets the requirements without the reasons behind recorded decisions, and blind verifiers, not you, decide which findings are real.
 
 ## 1. Pin the target
 
 - **Checkout**: the worktree the user names, else the current one.
 - **Diff**: staged only (`git diff --cached`) when the user says staged; since a fixed point (`git diff <fixed-point>...HEAD`) when they name one; otherwise everything uncommitted (`git diff HEAD` plus untracked files).
-- **Ticket and spec**: fetch the ticket from the issue tracker and note the spec it links. With neither, the panel judges the change on its own terms.
+- **Requirements**: fetch the ticket from the issue tracker and the spec it links, and keep only what the change must do: the ticket's What to build and Acceptance criteria, and the spec's Problem Statement, Solution, User Stories and Out of Scope. Hold back the ticket's Comments and the spec's Implementation Decisions, Testing Decisions and Further Notes: they carry the reasoning the panel must not inherit. With no ticket or spec, the panel judges the change on its own terms.
 
 Confirm the diff is non-empty before spawning anyone.
 
@@ -22,21 +22,31 @@ Default: Claude Opus 5.5 and GPT-6.1 Sol, both at high effort. The user's messag
 Every reviewer gets the same brief, and only this:
 
 - The checkout path and the diff command.
-- The ticket and spec paths.
-- Read-only: modify, stage, stash, or commit nothing; revert any file a command writes incidentally (a lockfile field, a `packageManager` line).
-- Look for, reading whatever surrounding code it takes:
-  - **Correctness**: bugs and flawed flows, each with the inputs that trigger it.
-  - **Spec**: requirements the ticket or spec asks for that are missing, partial, or wrong, and behaviour nobody asked for. Quote the line.
-  - **Standards**: breaches of every file that documents how code is written here (`CLAUDE.md` and `AGENTS.md` at each level the diff touches, `CODING_STANDARDS.md`, `CONTRIBUTING.md`). Cite the file and rule. Skip what tooling already enforces.
-  - Anything else worth pushing back on in review.
+- The requirements from step 1, as text.
+- "Read and follow `<absolute path>/review-lenses/SKILL.md`" (`review-lenses` is user-invoked, so the reviewer cannot load it as a skill).
 
-  Bugs the change did not introduce are out of scope.
-- Report findings most severe first, each with file and line, what is wrong, a concrete failure scenario, the fix, and confidence.
+The step is done when every reviewer has reported.
 
-## 4. Merge
+## 4. Verify blind
 
-Check each finding against the code, then present one list, most severe first. Per finding: what is wrong, which reviewers raised it, and your verdict (real, not real, or unsure) with a one-line reason. Agreement breaks ties in severity. End with each reviewer's finding count.
+Merge the reports: findings that describe the same defect become one, noting which reviewers raised it. Agreement between reviewers raises a finding's severity when it is borderline.
 
-## 5. Fix
+Then spawn one verifier per finding, in parallel, each with a fresh context window, on Claude Opus 5.5 at high effort. A verifier gets the checkout, the diff command, the finding as written, and this instruction: "Decide whether this finding holds against the code. Trace it through the code or reproduce it. Answer **confirmed** with the concrete scenario that triggers it, **refuted** with the code that rules it out, or **unsure** with what would settle it. Read-only: modify, stage, stash or commit nothing."
 
-If the user already said to fix, fix the real findings in the same checkout and stage them. Otherwise stop at the report.
+The step is done when every finding has a verdict.
+
+## 5. Report
+
+Present the confirmed and unsure findings, most severe first. For each: what is wrong, the scenario, which reviewers raised it, the verdict, and one of these classes:
+
+- **Defect**: the code is wrong. Proposed action: fix.
+- **Decision challenge**: the finding pushes against something decided on purpose (the held-back spec sections, the ticket's Comments, an ADR, or this conversation). Quote the decision and its stated reason beside the objection. The user picks **revisit** (fix it) or **keep**. Offer to record a kept decision's objection, and the answer to it, beside the decision.
+- **Follow-up**: real, but pre-existing or out of this ticket's scope. Proposed action: a separate ticket.
+
+Your context is for classifying and quoting decisions. The verdict already settled whether a finding is real. A decision challenge goes to the user even when the reason for the decision still convinces you.
+
+After the list, name the refuted findings in one line each with the verifier's reason, so the user can overrule. End with each reviewer's finding count.
+
+## 6. Fix
+
+If the user already said to fix, fix the confirmed defects in the same checkout and stage them, and leave every decision challenge and follow-up for the user's call. Otherwise stop at the report.

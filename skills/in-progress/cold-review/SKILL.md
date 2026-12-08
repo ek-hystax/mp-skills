@@ -30,7 +30,7 @@ Tell the user what the packet holds before spawning anyone.
 
 Spawn two reviewers in parallel, each starting with a fresh context window. Default models: Claude Opus 5.5 and GPT-6.1 Sol, both at high effort. The user's message overrides models, efforts and panel size. Start each on the harness's tool for its model. If one is unavailable, say so and ask instead of substituting.
 
-Each reviewer's brief is the packet plus "read and follow `<absolute path of this skill's folder>/REVIEWER.md`". Nothing from this conversation goes into the brief.
+Each reviewer's brief is the packet, this framing: "You are the teammate reviewing this change. You know the codebase. Of the author's reasoning you know only what the ticket says, plus the PR description when the packet has one.", and "read and follow `<absolute path>/review-lenses/SKILL.md`" (`review-lenses` is user-invoked, so the reviewer cannot load it as a skill). Nothing from this conversation goes into the brief.
 
 The step is done when both reviewers have reported.
 
