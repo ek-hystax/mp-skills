@@ -1,5 +1,3 @@
 interface:
   display_name: "Cold Review"
   short_description: "Review a branch as a colleague without your context would"
-policy:
-  allow_implicit_invocation: false

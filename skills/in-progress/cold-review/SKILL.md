@@ -1,8 +1,7 @@
 ---
 name: cold-review
-description: Review your branch before its PR opens, or a teammate's PR, as a reviewer without the author's context would, with every finding checked by blind verifiers.
+description: "Review a branch before its PR opens, or a teammate's PR, as a reviewer without the author's context would, with every finding checked by blind verifiers. Use only when the user asks for a cold review by name, of their own branch or of a teammate's PR."
 argument-hint: "A teammate's PR, or for your own branch: base branch, ticket, or PR description draft (optional)"
-disable-model-invocation: true
 ---
 
 A **cold read** sees a branch the way a teammate reviewing it sees it: the shared ticket, the PR description when one exists, and the code, nothing else. The author's notes, specs and recorded decisions make the author's own reviews agree with the author. A cold read has none of that. Its findings get checked by cold verifiers too, because the session running this skill holds the same context that made the decisions, so it never decides whether a finding is real.
