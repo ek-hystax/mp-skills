@@ -11,7 +11,7 @@ Actively build and sharpen the project's domain model as you design. This is the
 
 The domain doc says where the project glossary and ADRs live, and what frontmatter new ones carry: follow it. With no domain doc, use the repo layouts below.
 
-Most repos have a single context:
+Most repos have a single [bounded context](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense:
 
 ```
 /
