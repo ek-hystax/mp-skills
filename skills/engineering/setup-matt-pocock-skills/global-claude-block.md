@@ -15,3 +15,5 @@ Whenever a skill cites the issue tracker, the tracker doc, the domain doc, triag
 5. Otherwise read the project's `_agents/` folder in the workspaces root: `issue-tracker.md` (**the tracker doc**), `domain.md` (**the domain doc**) and `triage-labels.md`. They take the place of upstream's `docs/agents/` files. If `_agents/` is missing, tell the user to run `/setup-matt-pocock-skills` and wait.
 
 **Ticket status**: changing a vault ticket's `status`, inside a skill or not, also renames its file to the matching emoji (`NN <emoji> <slug>.md`) and rewrites the links to it, per the tracker doc's **Status emoji** rule. Find a ticket by its number (`NN *.md`), since the name changes. If you read the tracker doc earlier in a long session, re-read it before changing a ticket.
+
+**Feature status**: a project's feature folders live in `features/`, closed ones in `features/_done/`. Setting a spec's `status` to `done` or `wontfix` closes the whole feature and moves its folder, so do it only when the user says to close that feature, per the tracker doc's **Closing a feature** rule. Tickets in `features/_done/` are not open work.

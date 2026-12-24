@@ -77,6 +77,10 @@ No. It configures three things: tracker, labels, doc layout. Users have asked to
 
 Not today. A user who runs the skills across many repos has an open request for this, but no user-level mode exists. Every repo carries its own `docs/agents/`.
 
+**On the Obsidian vault tracker, how do I get finished features out of the way?**
+
+Tell the agent to close the feature. Open features live in the project's `features/` folder and closed ones in `features/_done/`, and the feature's `status` decides which: `done` for shipped, `wontfix` for dropped. Tickets that are still open don't stop you. The agent lists them once so you can move any you still want, and leaves the rest as they are, out of the open-work queries. It never closes a feature on its own, and setting an open status again brings the folder back.
+
 **Isn't it strange to have a skill that configures the other skills?**
 
 One long-standing complaint says yes, in these words: *"having a skill to set up the other skill does not feel right to me: that means the LLM is configuring its own skills."* The trade-off is real. Without a setup step, every skill that touches issues would need its own copy of the tracker instructions. The output is markdown you can read and edit, and that limits the risk. You can read every file it wrote and change it by hand. Make day-to-day changes that way, not with another run.

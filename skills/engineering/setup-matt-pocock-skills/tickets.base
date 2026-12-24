@@ -2,6 +2,7 @@ filters:
   and:
     - file.inFolder("workspaces/<project>")
     - file.path.contains("/issues/")
+    - '!file.path.contains("/features/_done/")'
     - or:
         - 'type == "ticket"'
         - 'type == "research"'
