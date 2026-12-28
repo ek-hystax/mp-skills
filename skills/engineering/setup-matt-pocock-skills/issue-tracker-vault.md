@@ -13,7 +13,7 @@ Skills cite these locations by name. Paths are relative to the project folder; c
 | Feature folder | `features/<KEY>-<slug>/` when a Jira key is known (`features/KF-1499-roi-tabs/`), else `features/<slug>/` | (folder)                    |
 | Closed feature | `features/_done/<feature>/` (see **Closing a feature**)                        | (folder)                                              |
 | Spec           | `features/<feature>/spec.md`                                                            | `spec`                                                |
-| Tickets        | `features/<feature>/issues/NN <emoji> <slug>.md` (see **Status emoji**), numbered from `01`                            | `ticket`, `research`, `prototype`, `grilling`, `task` |
+| Tickets        | `features/<feature>/issues/NN <KEY> <emoji> <slug>.md` (see **Status emoji**), numbered from `01`                            | `ticket`, `research`, `prototype`, `grilling`, `task` |
 | Map            | `features/<feature>/map.md`                                                             | `map`                                                 |
 | Research       | `_research/<slug>.md`                                                          | `research-note`                                       |
 | Questionnaires | `_questionnaires/<slug>.md`                                                    | `questionnaire`                                       |
@@ -66,12 +66,12 @@ created: 2026-11-02
 
 **Status**: one of the five triage roles from `triage-labels.md` (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`), `in-progress` (someone is building it) or `in-review` (built, staged, waiting for the user's approval), `claimed` or `resolved` (wayfinder tickets), or `done` (finished). A finished ticket stays in place with `status: done`. On a spec, `done` and `wontfix` close the whole feature, so set them only through **Closing a feature**. A ticket is unblocked when every note in its `blocked_by` is `done` or `wontfix`.
 
-**Status emoji**: a ticket's file name carries its status emoji between the number and the slug (`03 🤖 export-csv.md`), so the file list shows every ticket's status. A status not in this table gets no emoji (`03 export-csv.md`). The H1 stays plain (`# 03: Export CSV`). Whenever you set or change a ticket's `status`, in the same step:
+**Status emoji**: a ticket's file name carries its Jira key and its status emoji between the number and the slug (`03 KF-1499 🤖 export-csv.md`), so the file list shows every ticket's key and status. The key is the ticket's `jira` field, the first one if it lists several; a ticket without a key leaves it out (`03 🤖 export-csv.md`). A status not in this table gets no emoji (`03 KF-1499 export-csv.md`). The H1 stays plain (`# 03: Export CSV`). Whenever you set or change a ticket's `status` or `jira`, in the same step:
 
-1. Rename the file to the new emoji (`git mv` when the vault is a git repo).
+1. Rename the file to the new key and emoji (`git mv` when the vault is a git repo).
 2. Rewrite every wikilink to the old path in every note under the vault root: replace `<feature>/issues/<old name>` with `<feature>/issues/<new name>` inside `[[...]]`, keeping any `|alias` or `#heading`. Obsidian rewrites links only for renames made inside Obsidian, so a rename from outside must rewrite them itself.
 
-Find a ticket by its number (`03 *.md`), never by its full file name, since the name changes with the status.
+Find a ticket by its number (`03 *.md`), never by its full file name, since the name changes with the status and the key.
 
 | `status`          | Emoji |
 | ----------------- | ----- |

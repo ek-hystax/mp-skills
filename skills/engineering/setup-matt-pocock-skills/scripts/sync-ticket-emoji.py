@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keep vault feature folders and ticket file names in step with their status.
+"""Keep vault feature folders and ticket file names in step with their frontmatter.
 
 Runs as a Claude Code PostToolUse hook (hook JSON on stdin) or by hand:
 
@@ -11,9 +11,10 @@ its map.md when it has no spec. `done` or `wontfix` puts the folder in
 features/. A feature with neither note stays where it is.
 
 Tickets: for every <feature>/issues/*.md, the file name must be
-"NN <emoji> <slug>.md" for its `status` (see the tracker doc's Status emoji
-table), or "NN <slug>.md" for a status with no emoji. Older "NN-<slug>.md"
-names are migrated too.
+"NN <KEY> <emoji> <slug>.md": the Jira key from its `jira` field, then the emoji
+for its `status` (see the tracker doc's Status emoji table). A ticket with no key
+or a status with no emoji leaves that part out. Older "NN-<slug>.md" names are
+migrated too.
 
 Every path in the vault's notes that goes through a feature's outdated folder,
 and every wikilink that points at a ticket by an outdated name (including
@@ -41,9 +42,11 @@ EMOJI = {
     "": "⚪",
 }
 ANY_EMOJI = "|".join(re.escape(e) for e in EMOJI.values())
-STEM = re.compile(rf"^(\d+)(?:-| (?:(?:{ANY_EMOJI}) )?)(.+)$")
+JIRA_KEY = r"[A-Z][A-Z0-9]+-\d+"
+STEM = re.compile(rf"^(\d+)(?:-| (?:{JIRA_KEY} )?(?:(?:{ANY_EMOJI}) )?)(.+)$")
 FRONTMATTER = re.compile(r"---\n(.*?)\n---\n", re.S)
 STATUS = re.compile(r"^status:[ \t]*(.*?)[ \t]*$", re.M)
+JIRA = re.compile(rf"^jira:[ \t]*['\"]?({JIRA_KEY})\b", re.M)
 LINK = re.compile(r"\[\[(workspaces/[^\]|#\\]*?/issues/[^\]|#\\]+?)(\.md)?(?=\\?[\]|#])")
 FEATURE_PATH = re.compile(r"workspaces/([^/\]|#\\\n]+)/features/(?:_done/)?([^/\]|#\\\n]+)/")
 CLOSED = {"done", "wontfix"}
@@ -58,6 +61,13 @@ def note_status(path):
         return None
     sm = STATUS.search(fm.group(1))
     return sm.group(1).split(" #")[0].strip().strip("'\"") if sm else ""
+
+
+def note_jira(path):
+    """The first Jira key in the note's `jira`, or None."""
+    fm = FRONTMATTER.match(path.read_text(encoding="utf-8"))
+    jm = JIRA.search(fm.group(1)) if fm else None
+    return jm.group(1) if jm else None
 
 
 def feature_status(folder):
@@ -122,7 +132,7 @@ def sync(vault, write=True):
                 continue
             num, slug = m.groups()
             emoji = EMOJI.get(note_status(path) or "")
-            want = f"{num} {emoji} {slug}" if emoji else f"{num} {slug}"
+            want = " ".join(filter(None, (num, note_jira(path), emoji, slug)))
             stem = path.stem
             if want != stem:
                 target = path.with_name(want + ".md")
@@ -201,8 +211,8 @@ def main():
             "systemMessage": summary,
             "hookSpecificOutput": {
                 "hookEventName": "PostToolUse",
-                "additionalContext": summary + ". Feature folders and ticket file names follow "
-                "their status; use the new paths.",
+                "additionalContext": summary + ". Feature folders follow their status, "
+                "ticket file names their status and Jira key; use the new paths.",
             },
         }, ensure_ascii=False))
     else:
