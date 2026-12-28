@@ -15,7 +15,7 @@ Confirm the diff is non-empty before spawning anyone.
 
 ## 2. Pick the panel
 
-Default: Claude Opus 5.6 and GPT-6.1 Sol, both at high effort. The user's message overrides models, efforts, and panel size. Start each on the harness's tool for its model; if one is unavailable, say so and ask instead of substituting.
+Default: Claude Opus 5.6 and GPT-6.2 Sol, both at high effort. The user's message overrides models, efforts, and panel size. Start each on the harness's tool for its model; if one is unavailable, say so and ask instead of substituting.
 
 ## 3. Spawn the panel in parallel
 
