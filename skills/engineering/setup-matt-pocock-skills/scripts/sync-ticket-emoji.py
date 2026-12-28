@@ -46,7 +46,9 @@ JIRA_KEY = r"[A-Z][A-Z0-9]+-\d+"
 STEM = re.compile(rf"^(\d+)(?:-| (?:{JIRA_KEY} )?(?:(?:{ANY_EMOJI}) )?)(.+)$")
 FRONTMATTER = re.compile(r"---\n(.*?)\n---\n", re.S)
 STATUS = re.compile(r"^status:[ \t]*(.*?)[ \t]*$", re.M)
-JIRA = re.compile(rf"^jira:[ \t]*['\"]?({JIRA_KEY})\b", re.M)
+# A scalar, an inline list or a block list. A key on a later line counts only inside
+# "[" or after "- ", so an empty field never takes one from the next field.
+JIRA = re.compile(rf"^jira:[ \t]*(?:\[\s*|(?:#.*)?\n\s*-[ \t]+)?['\"]?({JIRA_KEY})\b", re.M)
 LINK = re.compile(r"\[\[(workspaces/[^\]|#\\]*?/issues/[^\]|#\\]+?)(\.md)?(?=\\?[\]|#])")
 FEATURE_PATH = re.compile(r"workspaces/([^/\]|#\\\n]+)/features/(?:_done/)?([^/\]|#\\\n]+)/")
 CLOSED = {"done", "wontfix"}
