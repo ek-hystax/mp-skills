@@ -15,7 +15,7 @@ Confirm the diff is non-empty before spawning anyone.
 
 ## 2. Pick the panel
 
-Default: Claude Opus 5.5 and GPT-6.1 Sol, both at high effort. The user's message overrides models, efforts, and panel size. Start each on the harness's tool for its model; if one is unavailable, say so and ask instead of substituting.
+Default: Claude Opus 5.6 and GPT-6.1 Sol, both at high effort. The user's message overrides models, efforts, and panel size. Start each on the harness's tool for its model; if one is unavailable, say so and ask instead of substituting.
 
 ## 3. Spawn the panel in parallel
 
@@ -31,7 +31,7 @@ The step is done when every reviewer has reported.
 
 Merge the reports: findings that describe the same defect become one, noting which reviewers raised it. Agreement between reviewers raises a finding's severity when it is borderline.
 
-Then spawn one verifier per finding, in parallel, each with a fresh context window, on Claude Opus 5.5 at high effort. A verifier gets the checkout, the diff command, the finding as written, and this instruction: "Decide whether this finding holds against the code. Trace it through the code or reproduce it. Answer **confirmed** with the concrete scenario that triggers it, **refuted** with the code that rules it out, or **unsure** with what would settle it. Read-only: modify, stage, stash or commit nothing."
+Then spawn one verifier per finding, in parallel, each with a fresh context window, on Claude Opus 5.6 at high effort. A verifier gets the checkout, the diff command, the finding as written, and this instruction: "Decide whether this finding holds against the code. Trace it through the code or reproduce it. Answer **confirmed** with the concrete scenario that triggers it, **refuted** with the code that rules it out, or **unsure** with what would settle it. Read-only: modify, stage, stash or commit nothing."
 
 The step is done when every finding has a verdict.
 

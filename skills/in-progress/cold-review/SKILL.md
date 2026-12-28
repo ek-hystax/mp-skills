@@ -29,7 +29,7 @@ Tell the user what the packet holds before spawning anyone.
 
 ## 3. Read cold
 
-Spawn two reviewers in parallel, each starting with a fresh context window. Default models: Claude Opus 5.5 and GPT-6.1 Sol, both at high effort. The user's message overrides models, efforts and panel size. Start each on the harness's tool for its model. If one is unavailable, say so and ask instead of substituting.
+Spawn two reviewers in parallel, each starting with a fresh context window. Default models: Claude Opus 5.6 and GPT-6.1 Sol, both at high effort. The user's message overrides models, efforts and panel size. Start each on the harness's tool for its model. If one is unavailable, say so and ask instead of substituting.
 
 Each reviewer's brief is the packet, this framing: "You are the teammate reviewing this change. You know the codebase. Of the author's reasoning you know only what the ticket says, plus the PR description when the packet has one.", and "read and follow `<absolute path>/review-lenses/SKILL.md`" (`review-lenses` is user-invoked, so the reviewer cannot load it as a skill). Nothing from this conversation goes into the brief.
 
@@ -39,7 +39,7 @@ The step is done when both reviewers have reported.
 
 Merge the two reports: findings that describe the same defect become one, noting which reviewers raised it. Agreement between reviewers raises a finding's severity when it is borderline.
 
-Then spawn one verifier per finding, in parallel, each with a fresh context window, on Claude Opus 5.5 at high effort. A verifier gets the checkout, the diff command, the finding as written, and this instruction: "Decide whether this finding holds against the code. Trace it through the code or reproduce it. Answer **confirmed** with the concrete scenario that triggers it, **refuted** with the code that rules it out, or **unsure** with what would settle it. Read-only: modify, stage, stash or commit nothing." Leave the packet out, so the verifier judges the code alone.
+Then spawn one verifier per finding, in parallel, each with a fresh context window, on Claude Opus 5.6 at high effort. A verifier gets the checkout, the diff command, the finding as written, and this instruction: "Decide whether this finding holds against the code. Trace it through the code or reproduce it. Answer **confirmed** with the concrete scenario that triggers it, **refuted** with the code that rules it out, or **unsure** with what would settle it. Read-only: modify, stage, stash or commit nothing." Leave the packet out, so the verifier judges the code alone.
 
 The step is done when every finding has a verdict. Write this round's **review note** now (see below), before triage, so the round outlives the conversation.
 

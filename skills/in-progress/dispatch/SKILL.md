@@ -5,7 +5,7 @@ description: "Dispatch subagents to work tickets in their own worktrees, hold th
 
 Defaults. The user's message overrides any of them:
 
-- **Model**: Claude Opus 5.5 at high effort.
+- **Model**: Claude Opus 5.6 at high effort.
 - **One agent per ticket.** Several tickets start in parallel.
 - **Worktree**: one per agent, branched from the tip of the current branch.
 - **Gate**: the agent stages its changes and stops. Nothing is committed, merged or pushed until the user approves.
